@@ -1,7 +1,7 @@
 module.exports = {
   extends: '@braisc',
   parserOptions: {
-    project: './tsconfig.json',
+    project: './tsconfig.eslint.json',
     tsconfigRootDir: __dirname,
   },
   rules: {
@@ -11,4 +11,13 @@ module.exports = {
     'react/function-component-definition': [0],
     '@typescript-eslint/comma-dangle': 0,
   },
+  overrides: [
+    {
+      // Tooling config files run at build time, so they import devDependencies.
+      files: ['.eslintrc.js', '*.config.{js,mjs,ts}'],
+      rules: {
+        'import/no-extraneous-dependencies': [2, { devDependencies: true }],
+      },
+    },
+  ],
 };

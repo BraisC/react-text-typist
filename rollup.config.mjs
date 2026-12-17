@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import sass from 'rollup-plugin-sass';
 import typescript from 'rollup-plugin-typescript2';
-import pkg from './package.json';
+
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 
 // The component uses hooks, so mark it as a Client Component for React Server
 // Components frameworks (e.g. Next.js App Router). Must be the first statement.
