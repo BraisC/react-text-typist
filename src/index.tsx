@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 
 import './styles.scss';
 
@@ -42,83 +42,67 @@ const Typer: React.FC<TyperProps> = ({
   onTypeFinish = () => {},
 }: TyperProps) => {
   const [text, setText] = useState(defaultText);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
-  const [writingSpeed, setWritingSpeed] = useState(typingSpeed);
-  const mountedRef = useRef(false);
+  const [isFinished, setIsFinished] = useState(false);
 
-  const refText = useRef(text);
-  const refIsDeleting = useRef(isDeleting);
-  const refLoopNum = useRef(loopNum);
-  const refWritingSpeed = useRef(writingSpeed);
-
-  const refTimer = useRef(0);
-  const timer1 = useRef(0);
-  const timer2 = useRef(0);
-  const timer3 = useRef(0);
-  const refIsGoingToDelete = useRef(false);
-  const refIsFinished = useRef(false);
-
-  refText.current = text;
-  refIsDeleting.current = isDeleting;
-  refLoopNum.current = loopNum;
-  refWritingSpeed.current = writingSpeed;
+  // Latest props, read by the typing loop on every tick. Keeping them in a ref
+  // means re-renders (e.g. a new inline `sentences` array or `onTypeFinish`
+  // callback) never restart the loop.
+  const latest = useRef({ sentences, typingSpeed, deletingSpeed, pauseTime, loop, onTypeFinish });
+  useEffect(() => {
+    latest.current = { sentences, typingSpeed, deletingSpeed, pauseTime, loop, onTypeFinish };
+  });
 
   useEffect(() => {
-    mountedRef.current = true;
+    let timer = 0;
+    let current = defaultText;
+    let sentenceIndex = 0;
+    let isDeleting = false;
 
-    return () => {
-      mountedRef.current = false;
-      clearTimeout(refTimer.current);
-      clearTimeout(timer1.current);
-      clearTimeout(timer2.current);
-      clearTimeout(timer3.current);
-    };
-  }, []);
-  const handleType = useCallback(() => {
-    const i = refLoopNum.current % sentences.length;
-    const fullText = sentences[i];
+    const tick = () => {
+      const { sentences: list, typingSpeed: typing, deletingSpeed: deleting } = latest.current;
+      if (list.length === 0) return;
+      const fullText = list[sentenceIndex % list.length];
 
-    setText(
-      refIsDeleting.current
-        ? fullText.substring(0, refText.current.length - 1)
-        : fullText.substring(0, refText.current.length + 1)
-    );
-    if (!refIsDeleting.current && refText.current === fullText && !refIsGoingToDelete.current) {
-      refIsGoingToDelete.current = true;
-      timer1.current = window.setTimeout(() => {
-        setIsDeleting(true);
-        setWritingSpeed(deletingSpeed);
-        refIsGoingToDelete.current = false;
-      }, pauseTime);
-    } else if (refIsDeleting.current && refText.current === '') {
-      setIsDeleting(false);
-      setWritingSpeed(typingSpeed);
-      setLoopNum(refLoopNum.current + 1);
-    }
-
-    if (loop || i !== sentences.length - 1 || refText.current.length !== fullText.length) {
-      if (refIsGoingToDelete.current) {
-        timer2.current = window.setTimeout(() => {
-          refTimer.current = window.setTimeout(handleType, refWritingSpeed.current);
-        }, pauseTime);
-      } else {
-        refTimer.current = window.setTimeout(handleType, refWritingSpeed.current);
-      }
-    } else {
-      refIsFinished.current = true;
-      onTypeFinish();
-    }
-  }, [deletingSpeed, loop, pauseTime, typingSpeed, sentences, onTypeFinish]);
-
-  useEffect(() => {
-    timer3.current = window.setTimeout(() => {
-      if (!mountedRef.current) {
+      if (isDeleting) {
+        if (current === '') {
+          // Sentence fully deleted: move on to the next one.
+          isDeleting = false;
+          sentenceIndex += 1;
+        } else {
+          current = current.slice(0, -1);
+          setText(current);
+        }
+        timer = window.setTimeout(tick, deleting);
         return;
       }
-      handleType();
-    }, startDelay);
-  }, [handleType, startDelay]);
+
+      if (current !== fullText) {
+        current = fullText.substring(0, current.length + 1);
+        setText(current);
+        timer = window.setTimeout(tick, typing);
+        return;
+      }
+
+      // Sentence fully typed.
+      const isLastSentence = sentenceIndex % list.length === list.length - 1;
+      if (!latest.current.loop && isLastSentence) {
+        setIsFinished(true);
+        latest.current.onTypeFinish();
+        return;
+      }
+
+      timer = window.setTimeout(() => {
+        isDeleting = true;
+        timer = window.setTimeout(tick, latest.current.deletingSpeed);
+      }, latest.current.pauseTime);
+    };
+
+    timer = window.setTimeout(tick, startDelay);
+
+    return () => window.clearTimeout(timer);
+    // The loop runs once per mount; props are read through `latest`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [startDelay]);
 
   const styledSpan = useMemo(
     () =>
@@ -135,7 +119,7 @@ const Typer: React.FC<TyperProps> = ({
   return (
     <span style={style}>
       <span className={className}>{text}</span>
-      {!(refIsFinished.current && hideCursorOnFinish) && (
+      {!(isFinished && hideCursorOnFinish) && (
         <span className={`typist-cursor ${`${cursorClassName} ${className}`}`} style={styledSpan}>
           |
         </span>

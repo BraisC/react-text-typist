@@ -22,6 +22,8 @@ I you need a typing effect on your app this package may be what you need :)
 npm install react-text-typist --save
 ```
 
+Works with React 17, 18 and 19. The bundle is marked with `'use client'`, so it can be imported directly from React Server Components (e.g. the Next.js App Router).
+
 ## Demos
 
 ### <a href="https://react-text-typist.braiscao.dev" target="_blank">Demo Website</a>
@@ -29,13 +31,10 @@ npm install react-text-typist --save
 ## Basic Usage
 
 ```jsx
-import React from 'react';
 import Typist from 'react-text-typist';
 
-export default App() => {
-    return (
-      <Typist sentences={['First Sentence', 'Second Sentence', 'Third Sentence']} loop={false} />
-    );
+export default function App() {
+  return <Typist sentences={['First Sentence', 'Second Sentence', 'Third Sentence']} loop={false} />;
 }
 ```
 
@@ -48,10 +47,11 @@ Typist accepts some props to customize the component behaviour:
 |    sentences     |   string[]    |                    |         Array of sentences to type         |   yes    |
 |    className     |    string     |                    |      Classname to customize component      |    no    |
 | cursorClassName  |    string     |                    |       Classname to customize cursor        |    no    |
-| cursorBlinkSpeed |    string     |      700 (ms)      |     Duration of cursor blink animation     |    no    |
+| cursorBlinkSpeed |    number     |      700 (ms)      |     Duration of cursor blink animation     |    no    |
 |   cursorColor    |    string     |                    |              Color of cursor               |    no    |
 |   cursorSmooth   |    boolean    |       false        |          Cursor smooth animation           |    no    |
 |    showCursor    |    boolean    |        true        |            Hide or show cursor             |    no    |
+| hideCursorOnFinish |  boolean    |       false        |  Hide the cursor when typing finishes (`loop={false}`) |    no    |
 |    typingSpeed   |    number     |      80 (ms)       |  Typing speed (ms between each character)  |    no    |
 |  deletingSpeed   |    number     |      30 (ms)       | Deleting speed (ms between each character) |    no    |
 |    pauseTime     |    number     |      1000(ms)      |          Pause between sentences           |    no    |
@@ -62,15 +62,22 @@ Typist accepts some props to customize the component behaviour:
 |    defaultText   |    string     |         ''         |  Default text to render, useful with SSR   |    no    |
 |   onTypeFinish   |    Function   |                    |        Callback when finished typing       |    no    |
 
+Props can be passed inline (e.g. a new `sentences` array or `onTypeFinish` callback on every render): the typing loop keeps running without restarting. Changes are picked up on the next character.
+
 ## Customization
 
 You can apply your own class to the text and the cursor using the 'className' prop. Also you can select the cursor in CSS via the 'typist-cursor' class or you can apply your own class just to the cursor using the 'cursorClassName' prop.
 
 ```jsx
-export default App() => {
-    return (
-      <Typist className={'myTypist'} cursorClassName={'myCursor'} sentences={['First Sentence', 'Second Sentence', 'Third Sentence']} loop={false} />
-    );
+export default function App() {
+  return (
+    <Typist
+      className="myTypist"
+      cursorClassName="myCursor"
+      sentences={['First Sentence', 'Second Sentence', 'Third Sentence']}
+      loop={false}
+    />
+  );
 }
 ```
 
