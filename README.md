@@ -34,7 +34,9 @@ Works with React 17, 18 and 19. The bundle is marked with `'use client'`, so it 
 import Typist from 'react-text-typist';
 
 export default function App() {
-  return <Typist sentences={['First Sentence', 'Second Sentence', 'Third Sentence']} loop={false} />;
+  return (
+    <Typist sentences={['First Sentence', 'Second Sentence', 'Third Sentence']} loop={false} />
+  );
 }
 ```
 
@@ -42,25 +44,25 @@ export default function App() {
 
 Typist accepts some props to customize the component behaviour:
 
-|     Property     |     Type      |      Default       |                Description                 | Required |
-| :--------------: | :-----------: | :----------------: | :----------------------------------------: | :------: |
-|    sentences     |   string[]    |                    |         Array of sentences to type         |   yes    |
-|    className     |    string     |                    |      Classname to customize component      |    no    |
-| cursorClassName  |    string     |                    |       Classname to customize cursor        |    no    |
-| cursorBlinkSpeed |    number     |      700 (ms)      |     Duration of cursor blink animation     |    no    |
-|   cursorColor    |    string     |                    |              Color of cursor               |    no    |
-|   cursorSmooth   |    boolean    |       false        |          Cursor smooth animation           |    no    |
-|    showCursor    |    boolean    |        true        |            Hide or show cursor             |    no    |
-| hideCursorOnFinish |  boolean    |       false        |  Hide the cursor when typing finishes (`loop={false}`) |    no    |
-|    typingSpeed   |    number     |      80 (ms)       |  Typing speed (ms between each character)  |    no    |
-|  deletingSpeed   |    number     |      30 (ms)       | Deleting speed (ms between each character) |    no    |
-|    pauseTime     |    number     |      1000(ms)      |          Pause between sentences           |    no    |
-|    startDelay    |    number     |       0(ms)        |         Delay before start typing          |    no    |
-|   cursorDelay    |    number     | same as startDelay | Delay before showing cursor for first time |    no    |
-|       loop       |    boolean    |        true        |      Choose if you want infinite loop      |    no    |
-|      style       | CSSProperties |         {}         |    Inline CSS to apply to the component    |    no    |
-|    defaultText   |    string     |         ''         |  Default text to render, useful with SSR   |    no    |
-|   onTypeFinish   |    Function   |                    |        Callback when finished typing       |    no    |
+|      Property      |     Type      |      Default       |                      Description                      | Required |
+| :----------------: | :-----------: | :----------------: | :---------------------------------------------------: | :------: |
+|     sentences      |   string[]    |                    |              Array of sentences to type               |   yes    |
+|     className      |    string     |                    |           Classname to customize component            |    no    |
+|  cursorClassName   |    string     |                    |             Classname to customize cursor             |    no    |
+|  cursorBlinkSpeed  |    number     |      700 (ms)      |          Duration of cursor blink animation           |    no    |
+|    cursorColor     |    string     |                    |                    Color of cursor                    |    no    |
+|    cursorSmooth    |    boolean    |       false        |                Cursor smooth animation                |    no    |
+|     showCursor     |    boolean    |        true        |                  Hide or show cursor                  |    no    |
+| hideCursorOnFinish |    boolean    |       false        | Hide the cursor when typing finishes (`loop={false}`) |    no    |
+|    typingSpeed     |    number     |      80 (ms)       |       Typing speed (ms between each character)        |    no    |
+|   deletingSpeed    |    number     |      30 (ms)       |      Deleting speed (ms between each character)       |    no    |
+|     pauseTime      |    number     |      1000(ms)      |                Pause between sentences                |    no    |
+|     startDelay     |    number     |       0(ms)        |               Delay before start typing               |    no    |
+|    cursorDelay     |    number     | same as startDelay |      Delay before showing cursor for first time       |    no    |
+|        loop        |    boolean    |        true        |           Choose if you want infinite loop            |    no    |
+|       style        | CSSProperties |         {}         |         Inline CSS to apply to the component          |    no    |
+|    defaultText     |    string     |         ''         |        Default text to render, useful with SSR        |    no    |
+|    onTypeFinish    |   Function    |                    |             Callback when finished typing             |    no    |
 
 Props can be passed inline (e.g. a new `sentences` array or `onTypeFinish` callback on every render): the typing loop keeps running without restarting. Changes are picked up on the next character.
 

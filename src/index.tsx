@@ -112,7 +112,7 @@ const Typer: React.FC<TyperProps> = ({
         color: cursorColor,
         animation: `blink ${cursorBlinkSpeed}ms ${cursorSmooth ? '' : 'steps(1)'} infinite`,
         animationDelay: `${cursorDelay}ms`,
-      } as React.CSSProperties),
+      }) as React.CSSProperties,
     [cursorBlinkSpeed, cursorColor, cursorDelay, cursorSmooth, showCursor]
   );
 
