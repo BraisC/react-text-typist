@@ -12,6 +12,7 @@
     "build": "rollup -c",
     "start": "rollup -c -w",
     "prepublishOnly": "npm run build",
+    "lint": "eslint src",
     "test": "vitest run"
   },
   "keywords": [
