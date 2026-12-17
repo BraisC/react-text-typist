@@ -51,7 +51,7 @@
   "prettier": "@braisc/eslint-config/prettier",
   "repository": {
     "type": "git",
-    "url": "https://github.com/BraisC/react-text-typist"
+    "url": "git+https://github.com/BraisC/react-text-typist.git"
   },
   "homepage": "https://github.com/BraisC/react-text-typist#readme",
   "bugs": {
