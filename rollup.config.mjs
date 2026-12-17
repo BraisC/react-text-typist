@@ -25,6 +25,6 @@ export default {
       banner,
     },
   ],
-  plugins: [sass({ insert: true }), typescript()],
+  plugins: [sass({ api: 'modern', insert: true }), typescript()],
   external: ['react', 'react-dom', 'react/jsx-runtime'],
 };
