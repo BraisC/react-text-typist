@@ -30,6 +30,7 @@
     "node_modules",
     "dist",
     "example",
-    "rollup.config.js"
+    "rollup.config.js",
+    "src/**/*.test.tsx"
   ]
 }
