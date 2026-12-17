@@ -4,6 +4,7 @@
   "description": "A React component that simulates human typing on a keyboard",
   "main": "dist/index.js",
   "module": "dist/index.es.js",
+  "types": "dist/index.d.ts",
   "files": [
     "dist"
   ],
@@ -66,6 +67,7 @@
     "type": "git",
     "url": "https://github.com/BraisC/react-text-typist"
   },
+  "homepage": "https://github.com/BraisC/react-text-typist#readme",
   "bugs": {
     "url": "https://github.com/BraisC/react-text-typist/issues"
   }
